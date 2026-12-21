@@ -254,7 +254,7 @@ const hoodCount = (id: string) => active.filter((l) => l.neighborhood === id).le
         </div>
       </div>
       <!-- The neighborhoods scattered over a drawn city map: each a small photo with its name above; on hover (or focus) the photo
-           opens to 1.5× its size from the centre, as a mask widening over a larger picture, and the name lifts clear of it, its pill swapping the name for the number of listings there. -->
+           opens to 1.5× its size from the centre, as a mask widening over a larger picture, and the name lifts clear of it, its pill showing the name together with the number of listings there (one link name for screen readers: "Neighborhood 1, 7 listings"). -->
       <div class="hm-stage">
         <!-- Street map: OpenStreetMap street data drawn as thin lines (© OpenStreetMap contributors, ODbL); loaded after the page
              as /maps/city-streets.svg. -->
@@ -263,7 +263,7 @@ const hoodCount = (id: string) => active.filter((l) => l.neighborhood === id).le
           {hoods.slice(0, 7).map((n, i) => { const src = imgSrc(n.image, 480, 600); return (
             <li style={`--x:${HM_POS[i % HM_POS.length][0]}%;--y:${HM_POS[i % HM_POS.length][1]}%`}>
               <a href={`/neighborhoods/${n.slug}`} class="hm-card">
-                <span class="hm-name"><span class="hm-n1">{n.title}</span><span class="hm-n2" aria-hidden="true">{counts[n._id] ?? 0} {(counts[n._id] ?? 0) === 1 ? "listing" : "listings"}</span></span>
+                <span class="hm-name"><span class="hm-n1">{n.title}</span><span class="sr-only">, </span><span class="hm-count">{counts[n._id] ?? 0} {(counts[n._id] ?? 0) === 1 ? "listing" : "listings"}</span></span>
                 <span class="hm-frame"><span class="hm-clip">{src && <img src={src} alt="" width="480" height="600" loading="lazy" />}</span></span>
               </a>
             </li>
@@ -293,9 +293,6 @@ const hoodCount = (id: string) => active.filter((l) => l.neighborhood === id).le
           }
           addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
           addEventListener("resize", update); update();
-          // Name pills: measure the name and the count so the pill can slide between the two widths on hover.
-          function sizePills() { items.forEach(function (li) { var pill = li.querySelector(".hm-name"), a = pill && pill.querySelector(".hm-n1"), b = pill && pill.querySelector(".hm-n2"); if (!a || !b) return; pill.style.setProperty("--w1", a.offsetWidth + "px"); pill.style.setProperty("--w2", b.offsetWidth + "px"); }); }
-          sizePills(); if (document.fonts) document.fonts.ready.then(sizePills); addEventListener("resize", sizePills);
         })();
       </script>
     </section>

@@ -1674,3 +1674,21 @@ html.kbd .sx-btn:focus-visible { outline: 1px solid var(--color-foreground); out
 #wixheadless-banner-container.wxb-split #wixheadless-banner-close { position: static !important; display: flex !important; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 6px !important; margin: 0 6px 0 8px !important; background: transparent !important; border: 0 !important; cursor: pointer; color: #000; }
 /* F08 (home): category cards never push past a 320px screen — the column may shrink below its content's width. */
 @media (max-width: 767px) { .cat-grid { grid-template-columns: minmax(0, 1fr); } .cat-grid > li, .cat-card, .cat-top { min-width: 0; } .cat-top { gap: .5rem; } }
+
+/* Neighborhood pills: the name and its listing count side by side at all times (the count in a white inset pill, like the category
+   cards' count) — no swap on hover, so the pill keeps one width. Screen readers hear one link: "Neighborhood 1, 7 listings". */
+.hm-name { display: inline-flex !important; align-items: center; gap: .5rem; width: auto !important; height: auto !important; padding: .25rem .25rem .25rem .75rem !important; line-height: 1.2; overflow: visible; transition: transform .3s var(--ease-site); }
+.hm-n1, .hm-count { position: static !important; transform: none !important; opacity: 1 !important; white-space: nowrap; }
+.hm-count { padding: .125rem .5rem; border-radius: 9999px; background: var(--color-background); color: var(--color-foreground); font-size: var(--text-xs); }
+html.can-hover .hm-card:hover .hm-name, .hm-card:focus-visible .hm-name { width: auto !important; text-decoration: none; }
+/* Keyboard focus: a clear ink ring around the whole card (pill and photo), only while the keyboard is in use. */
+.hm-card { border-radius: 14px; }
+html.kbd .hm-card:focus-visible { outline: 2px solid var(--color-foreground) !important; outline-offset: 6px; }
+.hm-name { display: flex !important; width: fit-content !important; margin-inline: auto; }
+html.can-hover .hm-card:hover .hm-name, .hm-card:focus-visible .hm-name { width: fit-content !important; }
+/* Rating stars at an accessible amber: #B07C00 is 3.7:1 on white (graphics need 3:1), filled and outline alike. */
+.g-stars-row svg { stroke: #b07c00 !important; }
+.g-stars-on svg { fill: #b07c00 !important; }
+/* The pill is wider than the small photo: centre both on the card's axis. */
+.hm-card { display: flex !important; flex-direction: column; align-items: center; }
+.hm-name { margin-inline: 0; }
