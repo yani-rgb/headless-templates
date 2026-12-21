@@ -1681,9 +1681,14 @@ html.kbd .sx-btn:focus-visible { outline: 1px solid var(--color-foreground); out
 .hm-n1, .hm-count { position: static !important; transform: none !important; opacity: 1 !important; white-space: nowrap; }
 .hm-count { padding: .125rem .5rem; border-radius: 9999px; background: var(--color-background); color: var(--color-foreground); font-size: var(--text-xs); }
 html.can-hover .hm-card:hover .hm-name, .hm-card:focus-visible .hm-name { width: auto !important; text-decoration: none; }
-/* Keyboard focus: a clear ink ring around the whole card (pill and photo), only while the keyboard is in use. */
-.hm-card { border-radius: 14px; }
-html.kbd .hm-card:focus-visible { outline: 2px solid var(--color-foreground) !important; outline-offset: 6px; }
+/* Keyboard focus (only while the keyboard is in use): the photo — which opens to 120% of its window on focus — gets a 2px ink ring
+   drawn just outside its opened edge, and the pill a white-then-ink double ring. The link itself draws no outline (it would sit
+   under the photo and the pill). */
+html.kbd .hm-card:focus-visible { outline: none !important; }
+.hm-frame::after { content: ""; position: absolute; z-index: 3; inset: calc(-10% - 6px); border: 2px solid var(--color-foreground); border-radius: 14px; opacity: 0; pointer-events: none; }
+@media (max-width: 767px) { .hm-frame::after { inset: -6px; } }
+html.kbd .hm-card:focus-visible .hm-frame::after { opacity: 1; }
+html.kbd .hm-card:focus-visible .hm-name { box-shadow: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-foreground); }
 .hm-name { display: flex !important; width: fit-content !important; margin-inline: auto; }
 html.can-hover .hm-card:hover .hm-name, .hm-card:focus-visible .hm-name { width: fit-content !important; }
 /* Rating stars at an accessible amber: #B07C00 is 3.7:1 on white (graphics need 3:1), filled and outline alike. */
