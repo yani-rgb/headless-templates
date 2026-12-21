@@ -189,16 +189,16 @@
   @media (hover: hover) and (pointer: fine) {
     /* The lead joins in only once its text is on screen ([data-hover-ready], set by Home's script); before that its picture stays
        still under the pointer — it is still one link to the post. */
-    :is(.story, .story-h, .story-tall[data-hover-ready], .numbered > li, article.card:not(.lead):not(.feature):not(.story-tall)):hover { background-color: var(--card-hover, var(--color-secondary)); }
+    :is(.story, .story-h, .story-tall[data-hover-ready], .numbered > li, article.card:not(.lead):not(.feature):not(.story-tall)):hover:not(:has(a.eyebrow:hover)) { background-color: var(--card-hover, var(--color-secondary)); }
     /* On the dark band the fill is a dark grey and every text on the hovered card turns white. */
     .series { --card-hover: #2b2b2b; }
-    .series .card:hover :is(.eyebrow, .story-meta, .read-time, .card-title, .card-title a) { color: var(--color-inverse-foreground); }
+    .series .card:hover:not(:has(a.eyebrow:hover)) :is(.eyebrow, .story-meta, .read-time, .card-title, .card-title a) { color: var(--color-inverse-foreground); }
     /* The grey fill replaces the hairlines: a hovered item hides the line above it and the one below it. */
     :is(.numbered, .stream, .series__list) > li { transition: border-color .3s var(--ease-site); }
-    :is(.numbered, .stream, .series__list) > li:hover, :is(.numbered, .stream, .series__list) > li:hover + li { border-top-color: transparent; }
+    :is(.numbered, .stream, .series__list) > li:hover:not(:has(a.eyebrow:hover)), :is(.numbered, .stream, .series__list) > li:hover:not(:has(a.eyebrow:hover)) + li { border-top-color: transparent; }
     /* Search and archive lists draw their lines under each row (divide-y): the same rule, the line below and the one above. */
     .divide-y > li:has(.card:hover), .divide-y > li:has(+ li .card:hover) { border-bottom-color: transparent; }
-    :is(.story, .story-h, .story-tall[data-hover-ready], article.card:not(.lead):not(.feature):not(.story-tall)):hover .media { clip-path: inset(var(--hover-inset)); }
+    :is(.story, .story-h, .story-tall[data-hover-ready], article.card:not(.lead):not(.feature):not(.story-tall)):hover:not(:has(a.eyebrow:hover)) .media { clip-path: inset(var(--hover-inset)); }
   }
   /* Inner room so the text never touches the grey fill's edge: --space at the sides and the foot of a card's text. */
   .story, .story-tall, article.card:not(.lead):not(.feature):not(.story-h):not(.mega__card):not(.upd) { padding-bottom: var(--space); }
@@ -230,7 +230,7 @@
     -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-bottom: .08em;
     transition: background-size .3s var(--ease-site);
   }
-  .card:hover .card-title a, .card:focus-within .card-title a, .card-title a:hover,
+  .card:hover:not(:has(a.eyebrow:hover)) .card-title a, .card:focus-within:not(:has(a.eyebrow:focus)) .card-title a, .card-title a:hover,
   a:hover .ul, a:focus-visible .ul { background-size: 100% 1px; }
   /* Split titles (the header script wraps each rendered line in .ul-line): the line, not the whole title, draws the underline, and
      each lower line starts a beat later (.06s) and draws a little slower (+.07s), so the stroke runs down the title. */
@@ -239,9 +239,11 @@
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: .08em;
     transition: background-size calc(.28s + var(--i, 0) * .07s) var(--ease-site) calc(var(--i, 0) * .06s);
   }
-  .card:hover .card-title a .ul-line, .card:focus-within .card-title a .ul-line, .card-title a:hover .ul-line,
+  .card:hover:not(:has(a.eyebrow:hover)) .card-title a .ul-line, .card:focus-within:not(:has(a.eyebrow:focus)) .card-title a .ul-line, .card-title a:hover .ul-line,
   a:hover .ul .ul-line, a:focus-visible .ul .ul-line { background-size: 100% 1px; }
-  /* The title link stretches over the whole card, so a card is one tap target; the category pill stays above it. */
+  /* The title link stretches over the whole card, so a card is one tap target; the category pill stays above it. While the pointer
+     or focus is on the category link, the card's own hover and focus effects (fill, inset picture, title underline, read time,
+     hidden hairlines) stay off: those signal "this opens the post", and the category link opens something else. */
   .card { position: relative; }
   .card .card-title a::after { content: ""; position: absolute; inset: 0; }
   .card .pill, .card .meta a { position: relative; z-index: 1; }
@@ -372,7 +374,7 @@
     .read-time { display: revert; overflow: hidden; }
     span.read-time { display: inline-flex; vertical-align: bottom; }
     .read-time > span { display: inline-block; transform: translateY(100%); opacity: 0; transition: transform .45s var(--ease-site), opacity .3s var(--ease-site); }
-    .card:hover .read-time > span, .card:focus-within .read-time > span, .rt-host:hover .read-time > span { transform: none; opacity: 1; }
+    .card:hover:not(:has(a.eyebrow:hover)) .read-time > span, .card:focus-within:not(:has(a.eyebrow:focus)) .read-time > span { transform: none; opacity: 1; }
   }
   /* A column of text: every element one --space below the one before. */
   .stack > * + * { margin-top: var(--space); }
@@ -835,3 +837,7 @@ section:has(> .wrap > .block-head):not(.bg-inverse)::before { content: ""; posit
 .field:focus-visible, .check input:focus-visible, .ticker-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 /* Ticker links fill the bar's height inside a clipping strip: their ring is drawn just inside the link so it is never cut off. */
 .ticker__list a:focus-visible { outline-offset: -2px; }
+
+/* Category link on a card: its hit area is 24px tall (WCAG 2.5.8) without moving anything — a transparent layer centred on the
+   label extends what can be pointed at and clicked, so a near-miss lands on the category, not on the post behind it. */
+.card a.eyebrow::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 24px; transform: translateY(-50%); }
